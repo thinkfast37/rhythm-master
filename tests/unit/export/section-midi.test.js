@@ -148,7 +148,12 @@ describe('export/midi for a Section (AC-19.11.5)', () => {
     expect(sectionZipFilename({ id: 'arr_2', name: '   ' }, composition)).toBe('my-line.zip');
   });
 
-  it("AC-19.11.5/4 — Export section MIDI is unavailable without a layer, and the Pattern's own MIDI export and a Chain's are unchanged", () => {
+  it("AC-19.11.5/4 — Export section MIDI is available for a composition alone, its ZIP holding that one part's file, and the Pattern's own MIDI export and a Chain's are unchanged", () => {
+    // A composition alone: one file, its own one loop.
+    const solo = buildSectionMidi(layered(melody('Line'), []));
+    expect(solo.map((f) => f.name)).toEqual(['01-line.mid']);
+    expect([...solo[0].bytes.slice(0, 4)].map((b) => String.fromCharCode(b)).join('')).toBe('MThd');
+    expect(noteOns(solo[0].bytes).length).toBeGreaterThan(0);
     // The Pattern's own file: one harmonic cycle, as before, however it is layered.
     const changes = chords('Changes');
     const alone = buildMidi(changes);

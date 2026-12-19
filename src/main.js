@@ -3820,10 +3820,10 @@ const handlers = {
     render();
   },
 
-  /** One ZIP, one .mid per layer, each one combined loop long (AC-19.11.5). */
+  /** One ZIP, one .mid per layer, each one combined loop long (AC-19.11.5); the composition alone is one file (/4). */
   onSectionExport() {
     const c = state.composer;
-    if (!c.draft || c.layers.length === 0) return;
+    if (!c.draft) return;
     // The files in the parts' order, whichever is on screen (AC-19.11.5/1).
     // Each part with the instrument it sounds with: a part on Drums is written
     // on the drum channel, at the notes it was written with (AC-19.11.5/5).

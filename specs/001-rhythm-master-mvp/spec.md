@@ -5018,15 +5018,16 @@ free trial) and `rm.lifetime` (a one-time purchase). *Entitlement* is one of `no
   - *(/8 added 2026-11-15 with the rename, T493. A migration of this kind rewrites saved work and cannot be taken back by a later change, which the maintainer was told before choosing it. An entry is never dropped: one whose id the new store already uses is given the next free id.)*
 
 - **AC-19.11.5** — Exporting a Section as MIDI
-  - **Given** a composition with layers
+  - **Given** a composition, alone or with layers
   - **When** the Composer presses Export section MIDI
   - **Then** one ZIP downloads holding one MIDI file per layer, the composition first, each file one combined loop long, so the files line up when laid side by side in a DAW
   - *(Added 2026-11-12, the same day as the story, at the maintainer's request: "make sure you can export the layered arrangement in MIDI … ideally separate MIDI files, one for each layer." Decisions the same day: one ZIP rather than several downloads, since a browser blocks a click that starts more than one; every file one combined loop long, the shorter layers repeated to fill it, so they line up. The exporter still consumes `buildTimeline` of one Pattern per file — each layer is a Pattern under the composition's settings — so what each file holds is what that layer plays.)*
+  - *(Revised 2026-12-18, T570, /4: it read "Export section MIDI is unavailable without a layer", written when a Section could not exist without one. AC-19.11.4 was revised on 2026-11-21 to let a Section hold the composition alone, and this Case was left behind, so a saved Section of one part could not be exported until a second part was added. The maintainer, on meeting it: "no export midi option showed up. it was only after i added a second layer that the export option showed up". The export is now offered whenever there is a composition, saved as a Section or not, as it already was with layers; with one part the ZIP holds one file.)*
   - **Cases**:
     - **AC-19.11.5/1** — Export section MIDI downloads one ZIP holding one `.mid` per layer, the composition first and the rest in their order, each named with its position and the Pattern's name; muted layers are included
     - **AC-19.11.5/2** — Each file spans one combined loop: the layer's own timeline for each of its repeats, a progression walking its chords across them, at the composition's tempo, tempo unit, swing and Key, so every file in the archive has the same length
     - **AC-19.11.5/3** — The archive is named after the Section once it has been saved, and after the composition otherwise
-    - **AC-19.11.5/4** — Export section MIDI is unavailable without a layer, and the Pattern's own MIDI export and a Chain's are unchanged
+    - **AC-19.11.5/4** — Export section MIDI is available for a composition alone, its ZIP holding that one part's file, and the Pattern's own MIDI export and a Chain's are unchanged
     - **AC-19.11.5/5** — A part on Drums is written on the General MIDI drum channel, at the note numbers its keys name, so a DAW opens it as a drum kit; every other pitched part stays on channel 1
   - *(Note 2026-11-20 with US-12.5, T527: each file of the archive follows the note-length choice, a part lengthened by its own instrument; on Staccato the archive is what it always was.)*
   - *(/5 added 2026-11-15 with US-19.13. The maintainer, told that a drum part on channel 1 opens in Logic as low piano notes, chose the drum channel. This is the one thing of a part's instrument the export carries; volumes and the other instruments are still not in it.)*
