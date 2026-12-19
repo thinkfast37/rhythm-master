@@ -716,15 +716,30 @@ test('AC-19.11.5/3 — The archive is named after the Section once it has been s
   expect((await exportSection(page)).name).toBe('evening-bed.zip');
 });
 
-test("AC-19.11.5/4 — Export section MIDI is unavailable without a layer, and the Pattern's own MIDI export and a Chain's are unchanged", async ({ page }) => {
+test("AC-19.11.5/4 — Export section MIDI is available for a composition alone, its ZIP holding that one part's file, and the Pattern's own MIDI export and a Chain's are unchanged", async ({ page }) => {
   await openApp(page);
   await loadFourBeats(page);
-  await expect(page.locator('.section-export')).toBeDisabled();
-  await expect(page.locator('.section-export')).toHaveAttribute('title', 'Add a layer first');
-  await addLayer(page, SON);
+  // The composition alone, not yet a Section: one file, the archive named for it.
   await expect(page.locator('.section-export')).toBeEnabled();
+  let zip = await exportSection(page);
+  expect(zip.name).toBe('my-line.zip');
+  expect(zip.entries.map((e) => e.name)).toEqual(['01-my-line.mid']);
+  expect(String.fromCharCode(...zip.entries[0].bytes.slice(0, 4))).toBe('MThd');
+  // Saved as a Section of one part (AC-19.11.4/1): still one file, named for the Section.
+  await saveComposition(page);
+  await page.locator('.section-save').click();
+  await nameInDialog(page, 'Verse');
+  await expect(page.locator('.section-line .layers-saved')).toBeVisible();
+  await expect(page.locator('.section-export')).toBeEnabled();
+  zip = await exportSection(page);
+  expect(zip.name).toBe('verse.zip');
+  expect(zip.entries.map((e) => e.name)).toEqual(['01-my-line.mid']);
+  // A layer added and taken out again leaves it as it was.
+  await addLayer(page, SON);
+  expect((await exportSection(page)).entries).toHaveLength(2);
   await layerItems(page).first().locator('.layer-remove').click();
-  await expect(page.locator('.section-export')).toBeDisabled();
+  await expect(page.locator('.section-export')).toBeEnabled();
+  expect((await exportSection(page)).entries).toHaveLength(1);
 });
 
 /** The end-of-track tick and note-on count of a format-0 .mid. */

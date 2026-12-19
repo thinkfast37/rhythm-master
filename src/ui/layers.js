@@ -234,10 +234,10 @@ export function renderLayers(state, handlers) {
   }
 
   const hasLayers = (composer.layers?.length ?? 0) > 0;
-  // One ZIP, one MIDI file per layer, each one combined loop long (AC-19.11.5).
+  // One ZIP, one MIDI file per layer, each one combined loop long (AC-19.11.5);
+  // a composition alone is a ZIP of its one file (AC-19.11.5/4).
   const exportBtn = button('section-export', 'Export section MIDI', 'section-export', {
-    disabled: !hasLayers,
-    title: hasLayers ? 'Download a ZIP with one MIDI file per layer, each one loop long' : 'Add a layer first',
+    title: hasLayers ? 'Download a ZIP with one MIDI file per layer, each one loop long' : 'Download a ZIP with this part’s MIDI file, one loop long',
   });
   exportBtn.addEventListener('click', () => handlers.onSectionExport?.());
   actions.appendChild(exportBtn);
