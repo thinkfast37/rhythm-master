@@ -33,6 +33,7 @@ import {
 import { create, cycleAccent, setPitch, addMeasure } from '../../../src/core/pattern.js';
 import { fillIndexFor, fillIndexOf, withArpeggio, progressionIndexFor, progressionIndexOf, withProgression } from '../../../src/core/harmony.js';
 import { cycleOrder, cycleStart } from '../../../src/core/harmony.js';
+import { diatonicChord } from '../../../src/core/harmony.js';
 import { buildTimeline } from '../../../src/core/timeline.js';
 import { entryAt, playingAt } from '../../../src/core/chain.js';
 import {
@@ -129,12 +130,29 @@ describe('core/harmony', () => {
     expect(names(setProgression(melodic(), 'ii-V-I'))).toEqual(['Dm7', 'G7', 'Cmaj7']);
   });
 
-  it('AC-2.6.1/4 — A pentatonic or blues scale spells its chords from the parallel Ionian, or from Aeolian when the scale has ♭3 and no 3: I–IV–V under C Minor Pentatonic is Cm, Fm and Gm', () => {
+  it('AC-2.6.1/4 — A scale that is not seven-note spells its chords from the parallel Ionian, or from Aeolian when the scale has ♭3 and no 3: I–IV–V under C Minor Pentatonic is Cm, Fm and Gm', () => {
     expect(names(setProgression(melodic({ scale: 'minor-pentatonic' }), 'I-IV-V'))).toEqual(['Cm', 'Fm', 'Gm']);
     expect(names(setProgression(melodic({ scale: 'minor-blues' }), 'I-IV-V'))).toEqual(['Cm', 'Fm', 'Gm']);
     expect(names(setProgression(melodic({ scale: 'major-pentatonic' }), 'I-IV-V'))).toEqual(['C', 'F', 'G']);
     // Major Blues has both ♭3 and 3, so it stacks from Ionian.
     expect(names(setProgression(melodic({ scale: 'major-blues' }), 'I-IV-V'))).toEqual(['C', 'F', 'G']);
+    // The scales T572 added that are not seven-note go by the same rule.
+    for (const scale of ['whole-tone', 'bebop-dominant', 'bebop-major', 'in-sen', 'diminished-half-whole']) {
+      expect(names(setProgression(melodic({ scale }), 'I-IV-V')), scale).toEqual(['C', 'F', 'G']);
+    }
+    for (const scale of ['hirajoshi', 'diminished-whole-half']) {
+      expect(names(setProgression(melodic({ scale }), 'I-IV-V')), scale).toEqual(['Cm', 'Fm', 'Gm']);
+    }
+  });
+
+  it('AC-2.6.1/21 — A step of a seven-note scale whose stacked thirds are no chord in the catalogue takes a major triad, and the seventh chord they form where there is one: V in C Double Harmonic is G, and G7♭5 as a seventh', () => {
+    // G–B–D♭ is no triad of the catalogue; G–B–D♭–F is its 7♭5.
+    expect(diatonicChord('double-harmonic', '5')).toEqual({ degree: '5', quality: 'maj' });
+    expect(diatonicChord('double-harmonic', '5', { seventh: true })).toEqual({ degree: '5', quality: '7b5' });
+    // The degrees that do stack a known chord still take it: I, ♭II and iv.
+    expect(names(setProgression(melodic({ scale: 'double-harmonic' }), 'I-IV-V'))).toEqual(['C', 'Fm', 'G']);
+    // Hungarian Minor's II stacks D–F♯–A♭, the same shape.
+    expect(diatonicChord('hungarian-minor', '2')).toEqual({ degree: '2', quality: 'maj' });
   });
 
   it('AC-2.6.1/5 — A step whose root lies outside the scale takes the quality the catalogue names for it, or a major triad: ♭VII in C Ionian is B♭', () => {

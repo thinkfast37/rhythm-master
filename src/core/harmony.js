@@ -847,9 +847,9 @@ export const MAX_CHORDS = 16;
 /* --- spelling a progression from Key and scale ---------------------------- */
 
 /**
- * The seven degrees chords are stacked from. A seven-note scale is its own; a
- * pentatonic or blues scale has no thirds to stack, so it borrows the parallel
- * Ionian, or Aeolian when it has ♭3 and no 3 (AC-2.6.1/4).
+ * The seven degrees chords are stacked from. A seven-note scale is its own; any
+ * other — pentatonic, blues, symmetric, bebop — has no thirds to stack, so it
+ * borrows the parallel Ionian, or Aeolian when it has ♭3 and no 3 (AC-2.6.1/4).
  */
 function stackingDegrees(scaleId) {
   const scale = SCALES.find((x) => x.id === scaleId);

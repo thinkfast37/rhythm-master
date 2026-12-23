@@ -10,8 +10,8 @@ import { degreeSemitones } from '../../../src/core/pitch.js';
  */
 describe('core/scales', () => {
   it('every catalogue entry is well-formed and unique', () => {
-    expect(SCALES).toHaveLength(16);
-    expect(new Set(SCALES.map((s) => s.id)).size).toBe(16);
+    expect(SCALES).toHaveLength(29);
+    expect(new Set(SCALES.map((s) => s.id)).size).toBe(29);
     for (const s of SCALES) {
       expect(s.label).toBeTruthy();
       expect(s.category).toBeTruthy();

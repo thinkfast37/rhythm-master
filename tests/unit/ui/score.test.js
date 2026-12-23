@@ -292,7 +292,7 @@ describe('ui/score — every Slot at its exact time and value, as drawn (AC-12.2
 });
 
 describe('ui/score — the treble staff, as drawn (AC-12.2.5, AC-12.2.6)', () => {
-  it("AC-12.2.5/1 — The key signature is the one whose notes are the scale's: C Ionian none, C Aeolian three flats, D Dorian none, E♭ Ionian three flats, D Lydian three sharps; a pentatonic, blues or minor scale takes the parallel Ionian's, or Aeolian's when the scale has ♭3 and no 3, as the chords are spelled; a mode whose signature would need more than seven accidentals takes the Key's Ionian signature instead: as drawn", () => {
+  it("AC-12.2.5/1 — The key signature is the one whose notes are the scale's: C Ionian none, C Aeolian three flats, D Dorian none, E♭ Ionian three flats, D Lydian three sharps; a scale that is not a church mode takes the parallel Ionian's, or Aeolian's when the scale has ♭3 and no 3, as the chords are spelled; a mode whose signature would need more than seven accidentals takes the Key's Ionian signature instead: as drawn", () => {
     const sig = (key, scale) => {
       const g = tags(draw({ ...pattern([[0, 0, 0]], { melodic: true }), key, scale }), 'key-signature')[0];
       return g ? `${g['data-count']}${g['data-accidental']}` : 'none';

@@ -1227,11 +1227,11 @@ test('AC-2.5.1/1 — The seven church modes are offered', async ({ page }) => {
   ]);
 });
 
-test('AC-2.5.1/2 — All five pentatonic modes are offered — Major, Suspended, Blues Minor, Blues Major, and Minor Pentatonic', async ({ page }) => {
+test('AC-2.5.1/2 — Seven pentatonic scales are offered — Major, Suspended, Blues Minor, Blues Major and Minor Pentatonic, Hirajoshi and In Sen', async ({ page }) => {
   await melodicBlank(page);
   expect((await scaleGroups(page))['Pentatonic']).toEqual([
     'major-pentatonic', 'suspended-pentatonic', 'blues-minor-pentatonic',
-    'blues-major-pentatonic', 'minor-pentatonic',
+    'blues-major-pentatonic', 'minor-pentatonic', 'hirajoshi', 'in-sen',
   ]);
 });
 
@@ -1240,9 +1240,30 @@ test('AC-2.5.1/3 — Minor Blues and Major Blues (six-note) are offered', async 
   expect((await scaleGroups(page))['Blues']).toEqual(['minor-blues', 'major-blues']);
 });
 
-test('AC-2.5.1/4 — Harmonic Minor and Melodic Minor are offered', async ({ page }) => {
+test('AC-2.5.1/4 — Eight other seven-note scales are offered — Harmonic Minor, Melodic Minor, Harmonic Major, Phrygian Dominant, Lydian Dominant, Altered, Double Harmonic and Hungarian Minor', async ({ page }) => {
   await melodicBlank(page);
-  expect((await scaleGroups(page))['Other']).toEqual(['harmonic-minor', 'melodic-minor']);
+  expect((await scaleGroups(page))['Other']).toEqual([
+    'harmonic-minor', 'melodic-minor', 'harmonic-major', 'phrygian-dominant',
+    'lydian-dominant', 'altered', 'double-harmonic', 'hungarian-minor',
+  ]);
+});
+
+test('AC-2.5.1/5 — Three symmetric scales are offered — Whole Tone, Diminished Whole-Half and Diminished Half-Whole', async ({ page }) => {
+  await melodicBlank(page);
+  expect((await scaleGroups(page))['Symmetric']).toEqual([
+    'whole-tone', 'diminished-whole-half', 'diminished-half-whole',
+  ]);
+  // An eight-note scale marks its eight degrees, spelled its own way.
+  await page.locator('.scale-picker').selectOption('diminished-whole-half');
+  expect(await inScaleTokens(page)).toEqual(['1', '2', 'b3', '4', 'b5', 'b6', '6', '7']);
+});
+
+test('AC-2.5.1/6 — Bebop Dominant and Bebop Major are offered', async ({ page }) => {
+  await melodicBlank(page);
+  const groups = await scaleGroups(page);
+  expect(groups['Bebop']).toEqual(['bebop-dominant', 'bebop-major']);
+  // The six groups, in picker order, and nothing else.
+  expect(Object.keys(groups)).toEqual(['Church Modes', 'Pentatonic', 'Blues', 'Other', 'Symmetric', 'Bebop']);
 });
 
 test("AC-2.5.2/1 — Exactly the scale's own degrees are marked in-scale, and changing the scale re-marks the strip", async ({ page }) => {

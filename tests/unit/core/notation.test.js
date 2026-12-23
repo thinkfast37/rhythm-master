@@ -221,7 +221,7 @@ describe('core/notation — every Slot at its exact time and value (AC-12.2.4)',
 });
 
 describe('core/notation — the treble staff (AC-12.2.5)', () => {
-  it("AC-12.2.5/1 — The key signature is the one whose notes are the scale's: C Ionian none, C Aeolian three flats, D Dorian none, E♭ Ionian three flats, D Lydian three sharps; a pentatonic, blues or minor scale takes the parallel Ionian's, or Aeolian's when the scale has ♭3 and no 3, as the chords are spelled; a mode whose signature would need more than seven accidentals takes the Key's Ionian signature instead", () => {
+  it("AC-12.2.5/1 — The key signature is the one whose notes are the scale's: C Ionian none, C Aeolian three flats, D Dorian none, E♭ Ionian three flats, D Lydian three sharps; a scale that is not a church mode takes the parallel Ionian's, or Aeolian's when the scale has ♭3 and no 3, as the chords are spelled; a mode whose signature would need more than seven accidentals takes the Key's Ionian signature instead", () => {
     expect(keySignature('C', 'ionian').count).toBe(0);
     expect(keySignature('C', 'aeolian')).toMatchObject({ count: -3, accidental: 'b', letters: ['B', 'E', 'A'] });
     expect(keySignature('D', 'dorian').count).toBe(0);

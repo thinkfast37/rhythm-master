@@ -1,10 +1,8 @@
 /**
  * The scale catalogue and the chromatic strip it marks. US-2.5, AC-2.2.4.
  *
- * Adopted from the maintainer's fret-navigator project so the two tools agree
- * on names and formulas, extended with the three pentatonic modes it lacked —
- * the five pentatonic modes are one set of notes rotated five ways, and the
- * maintainer asked for all of them by name.
+ * Kept in step with the maintainer's fret-navigator project so the two tools
+ * agree on names and formulas: twenty-nine scales in six groups (AC-2.5.1).
  *
  * A scale here is a *view*: it decides which chips the strip marks as in-scale
  * and how the tritone chip is spelled. It never participates in resolving a
@@ -44,6 +42,10 @@ export const SCALES = [
     degrees: ['1', '2', '4', '5', '6'] },
   { id: 'minor-pentatonic', label: 'Minor Pentatonic', category: 'Pentatonic',
     degrees: ['1', 'b3', '4', '5', 'b7'] },
+  { id: 'hirajoshi', label: 'Hirajoshi', category: 'Pentatonic',
+    degrees: ['1', '2', 'b3', '5', 'b6'] },
+  { id: 'in-sen', label: 'In Sen', category: 'Pentatonic',
+    degrees: ['1', 'b2', '4', '5', 'b7'] },
 
   { id: 'minor-blues', label: 'Minor Blues', category: 'Blues',
     degrees: ['1', 'b3', '4', 'b5', '5', 'b7'] },
@@ -54,6 +56,30 @@ export const SCALES = [
     degrees: ['1', '2', 'b3', '4', '5', 'b6', '7'] },
   { id: 'melodic-minor', label: 'Melodic Minor (ascending/jazz)', category: 'Other',
     degrees: ['1', '2', 'b3', '4', '5', '6', '7'] },
+  { id: 'harmonic-major', label: 'Harmonic Major', category: 'Other',
+    degrees: ['1', '2', '3', '4', '5', 'b6', '7'] },
+  { id: 'phrygian-dominant', label: 'Phrygian Dominant', category: 'Other',
+    degrees: ['1', 'b2', '3', '4', '5', 'b6', 'b7'] },
+  { id: 'lydian-dominant', label: 'Lydian Dominant', category: 'Other',
+    degrees: ['1', '2', '3', '#4', '5', '6', 'b7'] },
+  { id: 'altered', label: 'Altered (Super Locrian)', category: 'Other',
+    degrees: ['1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'] },
+  { id: 'double-harmonic', label: 'Double Harmonic', category: 'Other',
+    degrees: ['1', 'b2', '3', '4', '5', 'b6', '7'] },
+  { id: 'hungarian-minor', label: 'Hungarian Minor', category: 'Other',
+    degrees: ['1', '2', 'b3', '#4', '5', 'b6', '7'] },
+
+  { id: 'whole-tone', label: 'Whole Tone', category: 'Symmetric',
+    degrees: ['1', '2', '3', '#4', '#5', 'b7'] },
+  { id: 'diminished-whole-half', label: 'Diminished (Whole-Half)', category: 'Symmetric',
+    degrees: ['1', '2', 'b3', '4', 'b5', 'b6', '6', '7'] },
+  { id: 'diminished-half-whole', label: 'Diminished (Half-Whole)', category: 'Symmetric',
+    degrees: ['1', 'b2', 'b3', '3', '#4', '5', '6', 'b7'] },
+
+  { id: 'bebop-dominant', label: 'Bebop Dominant', category: 'Bebop',
+    degrees: ['1', '2', '3', '4', '5', '6', 'b7', '7'] },
+  { id: 'bebop-major', label: 'Bebop Major', category: 'Bebop',
+    degrees: ['1', '2', '3', '4', '5', '#5', '6', '7'] },
 ];
 
 /** The default degree token for a semitone 0–11 above the tonic (US-2.6 bakes chord tones with it). */
