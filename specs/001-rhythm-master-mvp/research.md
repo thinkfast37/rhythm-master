@@ -448,7 +448,9 @@ progression can mix triads and sevenths, so any role can be right for one chord 
 
 **How chords are spelled.** Choosing a catalogue entry writes concrete chords once — degree tokens
 of the Key with qualities stacked in thirds from the scale's own degrees. Seven-note scales spell
-directly. Pentatonic and blues scales lack degrees to stack, so they borrow the parallel Ionian, or
+directly, and a step whose thirds stack no chord in the catalogue takes a major triad (AC-2.6.1/21,
+added 2026-12-23 with Double Harmonic and Hungarian Minor). Scales that are not seven-note — pentatonic,
+blues, symmetric, bebop — lack degrees to stack, so they borrow the parallel Ionian, or
 Aeolian when the scale has ♭3 and no 3. A step whose root is outside the scale (♭VII in Ionian) takes
 the catalogue's own quality or a major triad. After that the chords are the Composer's data: changing
 the scale never rewrites them (consistent with AC-2.5.5), and each is editable by root and quality.
