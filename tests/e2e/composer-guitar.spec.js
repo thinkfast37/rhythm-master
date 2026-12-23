@@ -61,7 +61,7 @@ test("AC-19.2.2/1 — The scale root picker offers the twelve Keys and the scale
   await openApp(page);
   await loadFourBeats(page);
   await expect(page.locator('.composer-key option')).toHaveCount(12);
-  await expect(page.locator('.composer-scale option')).toHaveCount(16);
+  await expect(page.locator('.composer-scale option')).toHaveCount(29);
   await page.locator('.composer-key').selectOption('D');
   await page.locator('.composer-scale').selectOption('dorian');
   const draft = await page.evaluate(() => window.__rm.composer().draft);
